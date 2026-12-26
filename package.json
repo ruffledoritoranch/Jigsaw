@@ -1,0 +1,8 @@
+{
+  "name": "piece-by-piece-private-jigsaw",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.mjs", "test": "node --test test.mjs" },
+  "engines": { "node": ">=20" }
+}
