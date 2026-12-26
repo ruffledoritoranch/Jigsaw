@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Jigsaw</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <form id="setupForm">
+    <fieldset id="setupFields">
+      <label>Image <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <label>Name <input id="playerName" value="Host" maxlength="24" required></label>
+      <label>Pieces <select id="difficulty">
+        <option value="8,6">48</option>
+        <option value="12,9" selected>108</option>
+        <option value="16,12">192</option>
+        <option value="20,15">300</option>
+        <option value="25,20">500</option>
+        <option value="40,25">1000</option>
+      </select></label>
+      <button id="createBtn" type="submit">Create room</button>
+      <button id="solo" type="button">Play solo</button>
+    </fieldset>
+  </form>
+  <form id="joinForm" hidden>
+    <label>Name <input id="joinName" value="Guest" maxlength="24" required></label>
+    <button id="joinBtn" type="submit">Join room</button>
+    <a href="/">New puzzle</a>
+  </form>
+  <p><span id="connection">Solo</span> | <span id="placedText">0 / 108</span>
+    <button id="retry" type="button" hidden>Reconnect</button>
+    <span id="completion" hidden>Complete</span></p>
+  <div id="roomControls" hidden>
+    <button id="invite" type="button">Invite</button>
+    <button id="leaveRoom" type="button">Leave room</button>
+    <span id="hostControls" hidden>
+      <label><input type="checkbox" id="lockRoom"> Lock room</label>
+      <button id="endRoom" type="button">Delete room</button>
+    </span>
+    <span id="players"></span>
+  </div>
+  <div id="invitation" hidden>
+    <textarea id="inviteUrl" cols="36" rows="3" readonly aria-label="Invitation link"></textarea>
+    <button id="copyInvite" type="button">Copy link</button>
+  </div>
+  <p>
+    <label>Tool <select id="tool"><option value="move">Move</option><option value="pen">Pen</option><option value="eraser">Eraser</option></select></label>
+    <label>Size <input id="brushSize" type="number" min="1" max="64" value="6" aria-label="Brush size in pixels"></label>
+    <button id="edges" type="button" aria-pressed="false">Edges only</button>
+    <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+    <span id="zoomLabel">100%</span>
+    <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    <button id="fit" type="button">Fit</button>
+    <button id="previewToggle" type="button">Show image</button>
+  </p>
+  <p id="message" role="status" aria-live="polite"></p>
+  <img id="thumbnail" alt="Puzzle image" hidden>
+  <canvas id="puzzle" width="1440" height="1050" aria-label="Jigsaw. Drag pieces into the central frame. Drag empty space to pan."></canvas>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
